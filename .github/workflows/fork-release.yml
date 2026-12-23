@@ -136,4 +136,6 @@ jobs:
           flags=(--latest)
           [[ "$VERSION" == *-nightly.* ]] && flags=(--prerelease --latest=false)
           gh release create "v$VERSION" dist/* -R "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "T3 Code $VERSION" --generate-notes "${flags[@]}"
+            --target "$GITHUB_SHA" --title "Unofficial fork of T3 Code $VERSION" \
+            --notes "Unofficial build of a personal fork. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc. Official releases: https://github.com/pingdotgg/t3code/releases" \
+            --generate-notes "${flags[@]}"
