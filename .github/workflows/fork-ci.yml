@@ -27,8 +27,8 @@ jobs:
       - uses: ./.github/actions/setup-ci-deps
       - run: vp run --filter @t3tools/desktop ensure:electron
       - run: vp run knip:check
-      - run: vp check
-      - run: vp run typecheck
+      # Lints, checks formatting and type checks the whole workspace.
+      - run: vp run check
 
   test:
     name: Test packages
